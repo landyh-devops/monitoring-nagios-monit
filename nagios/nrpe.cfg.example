@@ -1,0 +1,12 @@
+# À placer sur chaque serveur supervisé : /etc/nagios/nrpe.d/checks.cfg
+# allowed_hosts doit contenir l'adresse du serveur Nagios (fictive ici)
+allowed_hosts=127.0.0.1,192.0.2.5
+
+# CPU : charge moyenne 1, 5 et 15 min (pour un serveur 4 cœurs)
+command[check_load]=/usr/lib/nagios/plugins/check_load -r -w 0.8,0.7,0.6 -c 1.0,0.9,0.8
+# Disque racine : alerte à 20 % libre, critique à 10 % libre
+command[check_root_disk]=/usr/lib/nagios/plugins/check_disk -w 20% -c 10% -p /
+# RAM : plugin communautaire check_mem (alerte à 80 % utilisée, critique à 90 %)
+command[check_mem]=/usr/lib/nagios/plugins/check_mem -u -w 80 -c 90
+# MySQL : connexion avec un utilisateur de supervision en lecture seule
+command[check_mysql]=/usr/lib/nagios/plugins/check_mysql -H localhost -u nagios -p CHANGE_ME

@@ -1,0 +1,14 @@
+# Lab local : Nagios supervise un conteneur Nginx de test
+services:
+  nagios:
+    image: jasonrivers/nagios:latest
+    container_name: lab-nagios
+    ports:
+      - "127.0.0.1:8085:80"          # http://localhost:8085/nagios (nagiosadmin / nagios par défaut)
+    volumes:
+      - ./lab/lab.cfg:/opt/nagios/etc/conf.d/lab.cfg:ro
+    restart: unless-stopped
+
+  web-test:
+    image: nginx:1.24-alpine
+    container_name: lab-web
